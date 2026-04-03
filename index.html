@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>+1000 Questões Comentadas | Guarda Municipal</title>
+  <style>
+    :root{
+      --bg:#050505;
+      --bg-soft:#0d0d0d;
+      --card:#121212;
+      --text:#ffffff;
+      --muted:#b8b0a8;
+      --accent:#f0a33a;
+      --green:#28c75a;
+      --green-dark:#20aa4c;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --max:760px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    img{max-width:100%;display:block}
+    .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 18px}
+    .top-urgency{
+      position:fixed;top:0;left:0;width:100%;z-index:9999;background:#d62d45;color:#fff;
+      text-align:center;font-weight:700;font-size:13px;line-height:1.2;padding:9px 12px;
+      box-shadow:0 4px 18px rgba(0,0,0,.25);
+    }
+    .page{padding-top:42px;padding-bottom:95px}
+    .hero{
+      position:relative;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.30), rgba(0,0,0,.86)),
+        url('hero-produto.png') center top / cover no-repeat;
+      min-height:760px;display:flex;align-items:flex-end;
+    }
+    .hero-content{width:100%;padding:28px 0 30px}
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.58);
+      border:1px solid rgba(255,255,255,.08);padding:10px 14px;border-radius:14px;
+      margin-bottom:16px;box-shadow:var(--shadow);
+    }
+    .badge-icon{
+      width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+      background:#151515;border:2px solid #d99a4b;color:#d99a4b;font-size:28px;border-radius:6px;
+      flex:0 0 52px;
+    }
+    .badge-text small{display:block;color:#d4c6b8;letter-spacing:3px;font-size:10px;margin-bottom:2px}
+    .badge-text strong{display:block;font-size:19px;line-height:1.08}
+    .badge-text strong span{color:var(--accent)}
+    .meta{display:flex;flex-wrap:wrap;gap:16px 22px;color:#c7b8a7;font-size:15px;margin:10px 0 20px}
+    .meta-item{display:flex;align-items:center;gap:8px}
+    .meta-item .icon{color:var(--accent);font-size:18px;line-height:1}
+    .headline{font-size:29px;line-height:1.16;font-weight:800;margin:0 0 18px}
+    .headline .accent{color:var(--accent)}
+    .subheadline{color:#c5b8ae;font-size:17px;line-height:1.65;margin:0 0 22px}
+    .hero-checks{display:grid;gap:8px;margin:0 0 22px;color:#d7ccc4;font-size:15px}
+    .hero-checks div{display:flex;align-items:center;gap:10px}
+    .hero-checks span{color:var(--green);font-weight:900;font-size:18px}
+    .cta-main{
+      display:block;width:100%;text-align:center;background:var(--green);color:#fff;font-size:21px;
+      font-weight:900;padding:22px 18px;border-radius:16px;
+      box-shadow:0 0 0 1px rgba(255,255,255,.06) inset, 0 0 35px rgba(40,199,90,.30);
+      transition:.2s ease;border:none;cursor:pointer;text-decoration:none;
+    }
+    .cta-main:hover{background:var(--green-dark)}
+    .cta-mini{text-align:center;margin-top:10px;color:#b9a89a;font-size:15px;line-height:1.6}
+    .progress-area{padding:18px 0 10px}
+    .progress-row{display:flex;align-items:center;gap:12px}
+    .progress-pill{
+      background:var(--green);color:#fff;font-weight:800;border-radius:10px;padding:7px 12px;
+      font-size:16px;box-shadow:0 0 16px rgba(40,199,90,.2);flex:0 0 auto;
+    }
+    .progress-bar{height:14px;background:#2d2a28;border-radius:999px;overflow:hidden;flex:1}
+    .progress-fill{
+      width:83%;height:100%;background:linear-gradient(90deg, #2fd764, #22c55e);
+      border-radius:999px;box-shadow:0 0 18px rgba(40,199,90,.35);
+    }
+    .progress-caption{text-align:center;font-size:18px;color:#b9a89a;margin-top:10px}
+    .progress-caption strong{color:var(--green);font-size:20px}
+    .sticky-line{
+      position:sticky;top:42px;z-index:50;background:#1a140f;color:var(--accent);
+      border-top:1px solid rgba(240,163,58,.2);border-bottom:1px solid rgba(240,163,58,.2);
+      padding:12px 0;overflow:hidden;white-space:nowrap;margin-top:18px;
+    }
+    .ticker{
+      display:inline-block;min-width:200%;animation:ticker 24s linear infinite;font-size:16px;
+      font-weight:700;letter-spacing:1px;
+    }
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .section{padding:36px 0}
+    .section-dark{background:linear-gradient(180deg, #0b0b0b, #050505)}
+    .title{font-size:25px;line-height:1.18;font-weight:900;text-align:center;margin:0 0 26px}
+    .title .accent{color:var(--accent)}
+    .cards-grid{display:grid;gap:16px}
+    .info-card{
+      background:#101010;border:1px solid rgba(255,255,255,.07);border-radius:20px;
+      padding:20px;box-shadow:var(--shadow);
+    }
+    .info-card h3{margin:0 0 10px;font-size:20px}
+    .info-card p{margin:0;color:#b9a89a;font-size:16px;line-height:1.65}
+    .proof-carousel{overflow:hidden;position:relative}
+    .proof-track{display:flex;gap:12px;width:max-content;animation:proofScroll 28s linear infinite}
+    .proof-carousel:hover .proof-track{animation-play-state:paused}
+    @keyframes proofScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .proof-card{
+      width:120px;min-width:120px;background:#0d0d0d;border:1px solid rgba(255,255,255,.06);
+      border-radius:16px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:9/16;
+    }
+    .proof-card img{width:100%;height:100%;object-fit:cover}
+    .offer-intro{
+      color:#b9a89a;font-size:17px;line-height:1.7;text-align:center;margin:0 auto 26px;max-width:680px;
+    }
+    .pricing{display:grid;gap:22px}
+    .plan{border-radius:30px;overflow:hidden;box-shadow:var(--shadow)}
+    .plan-inner{
+      padding:28px 22px 26px;border:1px solid rgba(255,255,255,.08);border-radius:30px;background:#111;
+    }
+    .plan-title{text-align:center;font-size:27px;font-weight:900;margin:4px 0 26px;text-transform:uppercase}
+    .features{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:18px}
+    .features li{position:relative;padding-left:42px;font-size:18px;line-height:1.5}
+    .features li::before{
+      content:"✓";position:absolute;left:0;top:0;font-size:22px;font-weight:900;color:var(--green);
+    }
+    .bonus-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+    .bonus-list li{
+      background:#111;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:14px 16px;
+      color:#d8ccc4;line-height:1.5;
+    }
+    .price-old{text-align:center;color:#8e857d;text-decoration:line-through;font-size:20px;margin:2px 0 4px}
+    .price-now-wrap{text-align:center;margin-bottom:18px}
+    .price-now-text{font-size:22px;margin-right:6px}
+    .price-now{font-size:74px;line-height:.95;font-weight:900;letter-spacing:-2px;display:inline-block}
+    .installment{text-align:center;color:#8e857d;font-size:16px;margin-top:8px}
+    .plan-button{
+      display:block;width:100%;text-align:center;background:var(--green);color:#fff;padding:20px 18px;
+      border-radius:16px;font-size:18px;font-weight:900;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset;
+      border:none;cursor:pointer;text-decoration:none;
+    }
+    .faq{display:grid;gap:14px}
+    .faq-item{
+      background:#101010;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:18px;
+    }
+    .faq-item strong{display:block;font-size:18px;margin-bottom:8px}
+    .faq-item p{margin:0;color:#b9a89a;line-height:1.6;font-size:16px}
+    .floating-cta{
+      position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:9998;
+      width:min(calc(100% - 24px), 760px);background:var(--green);color:#fff;text-align:center;
+      font-size:18px;font-weight:900;padding:17px 18px;border-radius:999px;
+      box-shadow:0 10px 25px rgba(0,0,0,.28), 0 0 30px rgba(40,199,90,.18);border:none;
+      cursor:pointer;text-decoration:none;
+    }
+    .muted-center{text-align:center;color:#b9a89a;font-size:16px;line-height:1.7;margin-top:12px}
+    @media (max-width: 640px){
+      .hero{min-height:700px}
+      .headline{font-size:27px}
+      .subheadline{font-size:16px}
+      .badge-text strong{font-size:18px}
+      .price-now{font-size:66px}
+      .title{font-size:23px}
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const linkProduto = "SEU_LINK_EDUZZ_AQUI";
+  </script>
+
+  <div class="top-urgency">
+    🔥 OFERTA ESPECIAL PARA GUARDA MUNICIPAL • ENCERRA EM <span id="timer">10:00</span>
+  </div>
+
+  <div class="page">
+    <section class="hero">
+      <div class="wrap hero-content">
+        <div class="badge">
+          <div class="badge-icon">✓</div>
+          <div class="badge-text">
+            <small>BANCO DE QUESTÕES</small>
+            <strong>+1000 <span>QUESTÕES COMENTADAS</span></strong>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div class="meta-item"><span class="icon">📚</span><span>Questões selecionadas para Guarda Municipal</span></div>
+          <div class="meta-item"><span class="icon">⚖️</span><span>Legislação mapeada e materiais bônus</span></div>
+          <div class="meta-item"><span class="icon">⚡</span><span>Acesso imediato no celular ou PC</span></div>
+        </div>
+
+        <h1 class="headline">
+          Cansado de estudar e não ter resultado? <span class="accent">Treine com +1000 questões comentadas</span> e descubra exatamente como passar na Guarda Municipal.
+        </h1>
+
+        <p class="subheadline">
+          Enquanto outros só leem teoria, você vai praticar com questões reais, gabaritos explicados e materiais que realmente caem na prova.
+        </p>
+
+        <div class="hero-checks">
+          <div><span>✔</span> Mais de 1000 questões comentadas</div>
+          <div><span>✔</span> Combo bônus com mapas e legislação</div>
+          <div><span>✔</span> Lei Maria da Penha + Lei 13.022/2014 + outras leis</div>
+        </div>
+
+        <a class="cta-main" href="javascript:void(0)" onclick="window.location.href=linkProduto">QUERO ACESSAR AS QUESTÕES AGORA</a>
+        <div class="cta-mini">✔ Gabarito explicado • ✔ Material organizado • ✔ Acesso imediato</div>
+
+        <div class="progress-area">
+          <div class="progress-row">
+            <div class="progress-pill">83%</div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="progress-caption">
+            Oferta liberada hoje por apenas <strong>R$24,99</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sticky-line">
+      <div class="ticker">
+        • +1000 QUESTÕES COMENTADAS • GUARDA MUNICIPAL • LEGISLAÇÃO MAPEADA • LEI MARIA DA PENHA • LEI 13.022/2014 • ESTATUTO GERAL DAS GUARDAS MUNICIPAIS •
+      </div>
+    </div>
+
+    <section class="section section-dark">
+      <div class="wrap">
+        <h2 class="title">O QUE VOCÊ VAI <span class="accent">RECEBER</span></h2>
+
+        <div class="cards-grid">
+          <div class="info-card">
+            <h3>+1000 questões comentadas</h3>
+            <p>Treine com uma seleção pensada para Guarda Municipal, focando no estilo de cobrança que realmente aparece nas provas.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Gabaritos explicados</h3>
+            <p>Não é só marcar alternativa. Você entende o motivo do certo e do errado para fixar o conteúdo e evoluir mais rápido.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Combo visual de legislação</h3>
+            <p>Receba materiais extras com mapas de legislação da Guarda Municipal para revisar melhor e memorizar com mais facilidade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">COMBO DE <span class="accent">LEGISLAÇÃO MAPEADA</span></h2>
+        <p class="offer-intro">
+          Além das questões comentadas, o aluno recebe um combo visual de legislação para revisar mais rápido e memorizar melhor os pontos mais cobrados em prova de Guarda Municipal.
+        </p>
+
+        <ul class="bonus-list">
+          <li>📜 Estatuto Geral das Guardas Municipais (Lei 13.022/2014)</li>
+          <li>🛡️ Lei Maria da Penha (Lei 11.340/06)</li>
+          <li>🚨 Abuso de Autoridade, SUSP, CTB, ECA e outras leis importantes</li>
+          <li>🧠 Mapas visuais com pegadinhas de banca, resumos e revisão acelerada</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="wrap">
+        <h2 class="title">VEJA ALGUMAS QUESTÕES E MAPAS POR <span class="accent">DENTRO</span></h2>
+        <p class="offer-intro">Isso é só uma pequena parte do que você vai receber. A vitrine abaixo mostra amostras reais das questões comentadas, dos prints e do combo de legislação mapeada.</p>
+
+        <div class="proof-carousel">
+          <div class="proof-track">
+            <div class="proof-card"><img src="provas/combo1.jpg" alt="Amostra do combo legislação mapeada 1"></div>
+            <div class="proof-card"><img src="provas/combo2.jpg" alt="Amostra do combo legislação mapeada 2"></div>
+            <div class="proof-card"><img src="provas/combo3.jpg" alt="Amostra do combo legislação mapeada 3"></div>
+            <div class="proof-card"><img src="provas/combo4.jpg" alt="Amostra do combo legislação mapeada 4"></div>
+            <div class="proof-card"><img src="provas/prova1.jpg" alt="Print de prova social 1"></div>
+            <div class="proof-card"><img src="provas/prova2.jpg" alt="Print de prova social 2"></div>
+            <div class="proof-card"><img src="provas/prova3.jpg" alt="Print de prova social 3"></div>
+            <div class="proof-card"><img src="provas/combo1.jpg" alt="Amostra do combo legislação mapeada 1 duplicado"></div>
+            <div class="proof-card"><img src="provas/combo2.jpg" alt="Amostra do combo legislação mapeada 2 duplicado"></div>
+            <div class="proof-card"><img src="provas/combo3.jpg" alt="Amostra do combo legislação mapeada 3 duplicado"></div>
+            <div class="proof-card"><img src="provas/combo4.jpg" alt="Amostra do combo legislação mapeada 4 duplicado"></div>
+            <div class="proof-card"><img src="provas/prova1.jpg" alt="Print de prova social 1 duplicado"></div>
+            <div class="proof-card"><img src="provas/prova2.jpg" alt="Print de prova social 2 duplicado"></div>
+            <div class="proof-card"><img src="provas/prova3.jpg" alt="Print de prova social 3 duplicado"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="pricing">
+          <div class="plan">
+            <div class="plan-inner">
+              <h3 class="plan-title">Acesso Completo</h3>
+
+              <ul class="features">
+                <li>+1000 questões comentadas para Guarda Municipal</li>
+                <li>Questões organizadas para treino estratégico</li>
+                <li>Combo de legislação mapeada incluso</li>
+                <li>Lei Maria da Penha inclusa</li>
+                <li>Lei 13.022/2014 e outras leis essenciais inclusas</li>
+              </ul>
+
+              <div class="price-old">De: R$97</div>
+              <div class="price-now-wrap">
+                <span class="price-now-text">Por: R$</span>
+                <span class="price-now">24,99</span>
+              </div>
+              <div class="installment">(pagamento único)</div>
+
+              <a class="plan-button" href="javascript:void(0)" onclick="window.location.href=linkProduto">QUERO O ACESSO AGORA</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="wrap">
+        <h2 class="title">PARA QUEM É ESSE <span class="accent">MATERIAL</span></h2>
+
+        <div class="cards-grid">
+          <div class="info-card">
+            <h3>Pra quem já estuda e não sai do lugar</h3>
+            <p>Se você já viu teoria, mas sente que continua errando muito, esse material te coloca em modo prática e correção.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Pra quem quer estudar com foco no que cai</h3>
+            <p>Em vez de perder tempo com conteúdo solto, você vai treinar com um material mais direcionado para Guarda Municipal.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Pra quem quer acelerar a aprovação</h3>
+            <p>Questões comentadas e legislação organizada encurtam o caminho e ajudam você a revisar com mais inteligência.</p>
+          </div>
+        </div>
+
+        <p class="muted-center">
+          Ideal para quem quer parar de estudar no escuro e começar a estudar com prática, repetição e estratégia.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">PERGUNTAS <span class="accent">FREQUENTES</span></h2>
+
+        <div class="faq">
+          <div class="faq-item">
+            <strong>Esse material serve para quem está começando?</strong>
+            <p>Sim. Ele ajuda tanto quem está iniciando quanto quem já estuda, mas precisa treinar mais com questões comentadas.</p>
+          </div>
+
+          <div class="faq-item">
+            <strong>As questões vêm comentadas mesmo?</strong>
+            <p>Sim. A proposta é justamente fazer você entender o raciocínio das respostas para melhorar seu desempenho nas provas.</p>
+          </div>
+
+          <div class="faq-item">
+            <strong>Quais bônus estão incluídos?</strong>
+            <p>Você recebe legislação mapeada, Lei Maria da Penha, Lei 13.022/2014 e materiais extras focados em Guarda Municipal.</p>
+          </div>
+
+          <div class="faq-item">
+            <strong>O acesso é imediato?</strong>
+            <p>Sim. Após a confirmação do pagamento, você pode liberar o acesso ao conteúdo conforme sua configuração na plataforma.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <a class="floating-cta" href="javascript:void(0)" onclick="window.location.href=linkProduto">QUERO ACESSAR AS QUESTÕES AGORA</a>
+
+  <script>
+    let time = 600;
+    const timer = document.getElementById('timer');
+
+    const interval = setInterval(() => {
+      const min = Math.floor(time / 60);
+      const sec = time % 60;
+      timer.textContent =
+        String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+
+      if (time <= 0) {
+        clearInterval(interval);
+        timer.textContent = '00:00';
+        return;
+      }
+
+      time--;
+    }, 1000);
+  </script>
+</body>
+</html>
